@@ -348,20 +348,34 @@
 
     _drawBossBar(ctx) {
       if (!this.boss) return;
-      const w = FIELD.W - 80, x = 40, y = 22, h = 14;
-      ctx.save();
-      ctx.fillStyle = 'rgba(0,0,0,0.6)';
-      U.roundRect(ctx, x - 3, y - 3, w + 6, h + 6, 4); ctx.fill();
+      const x = 44, w = FIELD.W - 88, ly = 16, by = 30, h = 13;
       const ratio = clamp(this.boss.hp / this.boss.maxHp, 0, 1);
+      ctx.save();
+      // label row (name left, % right — never clipped)
+      ctx.font = '800 12px Orbitron, monospace';
+      ctx.shadowColor = '#000'; ctx.shadowBlur = 4;
+      ctx.textAlign = 'left'; ctx.fillStyle = '#ff7a5a';
+      ctx.fillText('◣ SOVIET COMMANDER ◢', x, ly + 9);
+      ctx.textAlign = 'right'; ctx.fillStyle = PALETTE.text;
+      ctx.fillText(Math.ceil(ratio * 100) + '%', x + w, ly + 9);
+      ctx.shadowBlur = 0;
+      // frame backing
+      ctx.fillStyle = 'rgba(0,0,0,0.65)';
+      U.roundRect(ctx, x - 3, by - 3, w + 6, h + 6, 4); ctx.fill();
+      // fill
       const g = ctx.createLinearGradient(x, 0, x + w, 0);
-      g.addColorStop(0, '#ff3020'); g.addColorStop(1, '#ff8a3a');
+      g.addColorStop(0, '#7a1008'); g.addColorStop(0.5, '#ff3020'); g.addColorStop(1, '#ff9a3a');
       ctx.fillStyle = g;
-      U.roundRect(ctx, x, y, w * ratio, h, 3); ctx.fill();
+      U.roundRect(ctx, x, by, Math.max(0, w * ratio), h, 3); ctx.fill();
+      // top gloss
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      U.roundRect(ctx, x, by, Math.max(0, w * ratio), h * 0.42, { tl: 3, tr: 3, br: 0, bl: 0 }); ctx.fill();
+      // segment ticks
+      ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 1;
+      for (let i = 1; i < 10; i++) { const sx = x + (w * i) / 10; ctx.beginPath(); ctx.moveTo(sx, by); ctx.lineTo(sx, by + h); ctx.stroke(); }
+      // brass frame
       ctx.strokeStyle = PALETTE.brass; ctx.lineWidth = 1.5;
-      U.roundRect(ctx, x, y, w, h, 3); ctx.stroke();
-      ctx.fillStyle = PALETTE.text; ctx.font = '700 11px Orbitron, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('⚠ COMMANDER  ' + Math.ceil(ratio * 100) + '%', FIELD.W / 2, y + 11);
+      U.roundRect(ctx, x, by, w, h, 3); ctx.stroke();
       ctx.restore();
     }
 

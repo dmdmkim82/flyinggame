@@ -158,16 +158,14 @@
     }
     draw(ctx) {
       const spr = global.Sprites.crates[this.type];
-      const pulse = 0.6 + Math.sin(this.bob) * 0.4;
+      const pulse = 0.5 + Math.sin(this.bob) * 0.5;
       ctx.save();
       ctx.translate(this.x, this.y + Math.sin(this.bob) * 2);
-      // halo
-      ctx.globalAlpha = 0.25 * pulse;
+      // subtle ground glow only — the crate box must read as the hero shape
+      ctx.globalAlpha = 0.16 * pulse;
       ctx.fillStyle = this.glow;
-      ctx.beginPath(); ctx.arc(0, 0, this.w * 0.9, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 4, this.w * 0.62, 0, TAU); ctx.fill();
       ctx.globalAlpha = 1;
-      const sc = 1 + Math.sin(this.bob) * 0.04;
-      ctx.scale(sc, sc);
       ctx.drawImage(spr, -spr.width / 2, -spr.height / 2);
       ctx.restore();
     }

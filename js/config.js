@@ -92,9 +92,9 @@
     h: 46,
     formationCols: 8,
     formationRows: 5,
-    gapX: 58,
-    gapY: 52,
-    marginTop: 96,
+    gapX: 62,
+    gapY: 58,
+    marginTop: 92,
     bulletSpeed: 240,
     breatheSpeed: 0.9,     // formation sway speed
     breatheAmp: 18,        // formation sway amplitude (px)
@@ -104,7 +104,7 @@
 
   // ---- Power-up / crate tuning -----------------------------------------
   const CRATE = {
-    size: 30,
+    size: 34,
     fallSpeed: 95,
     dropChance: 0.20,      // chance an enemy drops a crate on death
     spinSpeed: 1.6,

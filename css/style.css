@@ -112,10 +112,17 @@ body {
     0 0 18px rgba(240,168,36,0.35);
 }
 .title-plate .subtitle {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
   font-family: var(--font-display);
-  font-size: 11px; letter-spacing: 4px;
-  color: var(--soviet);
-  text-shadow: 0 0 8px rgba(192,48,31,0.5);
+  font-size: 12px; font-weight: 700; letter-spacing: 3px;
+  color: #f06a52;
+  text-shadow: 0 1px 2px #000, 0 0 10px rgba(240,106,82,0.45);
+}
+.title-plate .subtitle .kr {
+  font-family: var(--font-ui);
+  font-weight: 600; letter-spacing: 1px; font-size: 13px;
+  color: #e2c074;
+  text-shadow: 0 1px 2px #000;
 }
 .lamps { display: flex; gap: 10px; }
 .lamp {
@@ -165,12 +172,17 @@ body {
   position: relative;
   padding: 10px;
   border-radius: 7px;
+  /* brushed-metal micro lines + grime mottling + base brass gradient */
   background:
-    linear-gradient(180deg, #b88f2c 0%, #8a6a1c 8%, #6e5418 9%, #3a2c0c 100%);
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, rgba(0,0,0,0.05) 1px 3px),
+    radial-gradient(140% 60% at 20% 0%, rgba(255,240,180,0.18), transparent 60%),
+    radial-gradient(120% 80% at 90% 110%, rgba(0,0,0,0.35), transparent 55%),
+    linear-gradient(180deg, #c89c34 0%, #946f1e 8%, #6e5418 9%, #43340e 60%, #322508 100%);
+  background-blend-mode: overlay, normal, normal, normal;
   box-shadow:
-    inset 0 1px 0 rgba(255,235,160,0.55),
-    inset 0 -3px 8px rgba(0,0,0,0.55),
-    0 2px 4px rgba(0,0,0,0.5);
+    inset 0 1px 0 rgba(255,238,170,0.6),
+    inset 0 -3px 8px rgba(0,0,0,0.6),
+    0 2px 5px rgba(0,0,0,0.55);
   border: 1px solid var(--brass-edge);
 }
 /* rivets on each module */
@@ -185,13 +197,19 @@ body {
     radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), var(--rivet-hi) 0 1.5px, var(--rivet-lo) 2px 3px, transparent 3.5px);
 }
 .module-head {
+  display: flex; align-items: center; gap: 7px;
   font-family: var(--font-display);
-  font-weight: 700; font-size: 12px; letter-spacing: 3px;
-  color: #2a2008;
-  text-shadow: 0 1px 0 rgba(255,235,160,0.5);
-  padding: 2px 0 8px;
-  border-bottom: 1px solid rgba(0,0,0,0.35);
+  font-weight: 800; font-size: 13px; letter-spacing: 3px;
+  color: #1a1204;
+  text-shadow: 0 1px 0 rgba(255,240,170,0.6);
+  padding: 1px 0 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.4);
   margin-bottom: 8px;
+}
+.module-head::before {
+  content: ""; width: 4px; height: 13px; flex: 0 0 auto;
+  background: linear-gradient(180deg, #ff6a4a, var(--soviet));
+  box-shadow: 0 0 6px rgba(220,40,20,0.6); border-radius: 1px;
 }
 
 /* ----- Radar ----- */
@@ -219,8 +237,12 @@ body {
   display: flex; flex-direction: column; gap: 2px;
   padding: 7px 10px;
   border-radius: 5px;
-  background: linear-gradient(180deg, #0a0f0c, #05070a);
-  box-shadow: inset 0 0 12px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(0,0,0,0.6);
+  /* dark LCD screen: faint phosphor tint + horizontal scanlines */
+  background:
+    repeating-linear-gradient(0deg, rgba(70,232,106,0.05) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 100% at 50% 0%, rgba(40,90,60,0.25), transparent 70%),
+    linear-gradient(180deg, #0b130d, #04080a);
+  box-shadow: inset 0 0 14px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(70,232,106,0.12);
   flex: 1;
 }
 .readout-row { display: flex; gap: 8px; }
@@ -256,10 +278,17 @@ body {
   text-shadow: 0 0 8px rgba(220,40,20,0.7), 0 1px 0 #000;
 }
 
-/* ----- Legend ----- */
-.legend-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
-.legend-list li { font-size: 10.5px; letter-spacing: .5px; color: #1f1707; font-weight: 600; display: flex; align-items: center; gap: 5px; }
-.legend-list .dot { width: 9px; height: 9px; border-radius: 2px; background: var(--c); box-shadow: 0 0 6px var(--c); flex: 0 0 auto; }
+/* ----- Legend (mini supply crates, matching in-game drops) ----- */
+.legend-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+.legend-list li { display: flex; align-items: center; gap: 6px; }
+.legend-list .cr-ico { width: 26px; height: 26px; flex: 0 0 auto; display: grid; place-items: center; }
+.legend-list .cr-ico-cv { width: 26px; height: 26px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.6)); }
+.legend-list .cr-tx { display: flex; flex-direction: column; line-height: 1.12; }
+.legend-list .cr-tx { font-size: 11px; color: #1c1306; font-weight: 700; }
+.legend-list .cr-tx em {
+  font-style: normal; font-family: var(--font-display);
+  font-size: 8px; font-weight: 700; letter-spacing: 1px; color: #5a4410;
+}
 
 /* ============================== BOTTOM TICKER ============================== */
 .bottombar {
@@ -328,8 +357,9 @@ body {
 .game-name.defeat { color: #ff6a4a; text-shadow: 0 2px 0 #5e1208, 0 0 22px rgba(255,60,30,0.5); }
 .tagline {
   font-family: var(--font-display);
-  font-size: 12px; letter-spacing: 4px;
-  color: var(--soviet); margin-bottom: 16px;
+  font-size: 13px; font-weight: 700; letter-spacing: 3px;
+  color: #ff7257; margin-bottom: 16px;
+  text-shadow: 0 1px 2px #000, 0 0 12px rgba(255,90,60,0.4);
 }
 .briefing { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-bottom: 18px; }
 .briefing b { color: var(--ore); }

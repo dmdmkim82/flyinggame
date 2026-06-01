@@ -38,6 +38,18 @@
     const game = new window.Game(canvas, { dom, snapshot: !!scene });
     window.__GAME = game;
 
+    // Populate the sidebar legend with the *actual* mini supply-crate sprites
+    // so the legend matches the in-game drops 1:1 (director note #6).
+    document.querySelectorAll('.legend-list li[data-crate]').forEach((li) => {
+      const spr = window.Sprites.crateLegend[li.getAttribute('data-crate')];
+      const holder = li.querySelector('.cr-ico');
+      if (!spr || !holder) return;
+      const cv = document.createElement('canvas');
+      cv.width = spr.width; cv.height = spr.height; cv.className = 'cr-ico-cv';
+      cv.getContext('2d').drawImage(spr, 0, 0);
+      holder.appendChild(cv);
+    });
+
     // Button wiring
     const startBtns = document.querySelectorAll('[data-action="start"]');
     startBtns.forEach((b) => b.addEventListener('click', () => game.startGame()));
