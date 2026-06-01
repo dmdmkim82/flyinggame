@@ -24,7 +24,7 @@ async function main() {
     args: ['--no-sandbox', '--disable-gpu', '--force-color-profile=srgb'],
   });
   const page = await browser.newPage({
-    viewport: { width: 1024, height: 1060 },
+    viewport: { width: 1080, height: 1280 },
     deviceScaleFactor: 2,
   });
   page.on('console', (m) => { if (m.type() === 'error') console.log('  [page error]', m.text()); });

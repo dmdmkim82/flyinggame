@@ -75,8 +75,8 @@
 
   // ---- Player tuning ----------------------------------------------------
   const PLAYER = {
-    w: 46,
-    h: 54,
+    w: 48,
+    h: 56,
     speed: 320,            // px / sec
     fireCooldown: 0.28,    // sec between shots (base)
     bulletSpeed: 620,
@@ -88,13 +88,13 @@
 
   // ---- Enemy tuning -----------------------------------------------------
   const ENEMY = {
-    w: 42,
-    h: 46,
+    w: 46,
+    h: 50,
     formationCols: 8,
     formationRows: 5,
-    gapX: 62,
-    gapY: 58,
-    marginTop: 92,
+    gapX: 66,
+    gapY: 60,
+    marginTop: 88,
     bulletSpeed: 240,
     breatheSpeed: 0.9,     // formation sway speed
     breatheAmp: 18,        // formation sway amplitude (px)
@@ -104,7 +104,7 @@
 
   // ---- Power-up / crate tuning -----------------------------------------
   const CRATE = {
-    size: 34,
+    size: 36,
     fallSpeed: 95,
     dropChance: 0.20,      // chance an enemy drops a crate on death
     spinSpeed: 1.6,

@@ -166,7 +166,7 @@ body {
   width: 296px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 .module {
   position: relative;

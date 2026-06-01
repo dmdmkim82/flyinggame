@@ -515,7 +515,7 @@
           break;
 
         case 'play': {
-          this.wave = 3;
+          this.wave = 3; this.score = 3200; this.credits = 1820;
           this._spawnFormation(3);
           this._stepN(140, 1 / 60);
           // force a couple of dives for dynamism
@@ -536,7 +536,7 @@
         }
 
         case 'powerups': {
-          this.wave = 5;
+          this.wave = 5; this.score = 8650; this.credits = 2480;
           this._spawnFormation(4);
           this._stepN(120, 1 / 60);
           this.player.x = FIELD.W * 0.5; this.player.y = FIELD.H - 120;
@@ -556,7 +556,7 @@
         }
 
         case 'boss': {
-          this.wave = 4;
+          this.wave = 4; this.score = 12750; this.credits = 3100;
           this.boss = new E.Boss(this);
           this.boss.state = 'fight'; this.boss.y = 132; this.boss.x = FIELD.W * 0.5; this.boss.t = 0.5;
           this.boss.hp = this.boss.maxHp * 0.62;

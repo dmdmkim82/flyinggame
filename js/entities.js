@@ -505,18 +505,28 @@
                drawMuzzle(ctx, this.x + 7, this.y - this.h * 0.6, this.muzzle, PALETTE.plasma, 1); }
       }
 
-      // Iron-Curtain shield bubble
+      // Iron-Curtain shield: a thin energy RING (no fill) so the tank stays
+      // fully visible inside it (director note #1).
       if (this.hasShield()) {
-        const pulse = 0.5 + Math.sin(this.engine * 1.5) * 0.2;
+        const pulse = 0.6 + Math.sin(this.engine * 1.6) * 0.25;
+        const R = this.w * 0.92;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        ctx.strokeStyle = `rgba(70,232,192,${0.6 * pulse})`;
-        ctx.lineWidth = 2.5;
-        ctx.shadowColor = '#46e8c0'; ctx.shadowBlur = 16;
-        ctx.beginPath(); ctx.arc(this.x, this.y, this.w * 0.85 + Math.sin(this.engine * 2) * 2, 0, TAU); ctx.stroke();
-        ctx.globalAlpha = 0.10;
-        ctx.fillStyle = '#46e8c0';
-        ctx.beginPath(); ctx.arc(this.x, this.y, this.w * 0.85, 0, TAU); ctx.fill();
+        ctx.shadowColor = '#46e8c0'; ctx.shadowBlur = 14;
+        // outer faint ring
+        ctx.strokeStyle = `rgba(70,232,192,${0.28 * pulse})`;
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(this.x, this.y, R + 2, 0, TAU); ctx.stroke();
+        // bright crisp ring
+        ctx.strokeStyle = `rgba(150,255,230,${0.85 * pulse})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(this.x, this.y, R, 0, TAU); ctx.stroke();
+        // orbiting field nodes
+        ctx.fillStyle = '#bdfff0';
+        for (let i = 0; i < 4; i++) {
+          const a = this.engine * 1.2 + i * (TAU / 4);
+          ctx.beginPath(); ctx.arc(this.x + Math.cos(a) * R, this.y + Math.sin(a) * R, 1.6, 0, TAU); ctx.fill();
+        }
         ctx.restore();
       }
     }
